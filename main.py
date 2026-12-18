@@ -1,11 +1,11 @@
-"""Futoshiki solver: bitmask domains + propagation + MRV search.
+"""Futoshiki solver: bitmask domains, bound propagation, MRV search.
 
 Each cell domain is a bitmask (bit v set means value v possible).
 Propagation: singletons remove their value from row/column peers;
 an inequality a < b trims a to values below max(b) and b to values
 above min(a), repeatedly until stable. Search picks the smallest
-domain larger than one (MRV). Reads /input/<id>.in, writes grids
-to /output/<id>.out.
+domain larger than one (minimum remaining values). Reads /input/<id>.in,
+writes solved grids to /output/<id>.out.
 """
 import os
 import sys
